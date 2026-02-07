@@ -1,38 +1,3 @@
-// 인증 관련
-const AUTH_KEY = 'quickfile_authenticated';
-
-// 인증 상태 확인
-async function checkAuthentication() {
-  const result = await chrome.storage.local.get(AUTH_KEY);
-  return result[AUTH_KEY] === true;
-}
-
-// 인증 처리
-async function authenticate(secretKey) {
-  if (secretKey === CONFIG.SECRET_KEY) {
-    await chrome.storage.local.set({ [AUTH_KEY]: true });
-    return true;
-  }
-  return false;
-}
-
-// 인증 화면 표시/숨김
-function showAuthScreen(show) {
-  document.getElementById('authScreen').classList.toggle('hidden', !show);
-  document.getElementById('mainContainer').classList.toggle('hidden', show);
-}
-
-// 인증 에러 표시
-function showAuthError(message) {
-  const errorEl = document.getElementById('authError');
-  errorEl.textContent = message;
-  errorEl.classList.remove('hidden');
-  
-  setTimeout(() => {
-    errorEl.classList.add('hidden');
-  }, 3000);
-}
-
 // 서버 URL 가져오기
 function getServerUrl() {
   return CONFIG.SERVER_URL;
@@ -311,50 +276,8 @@ function switchTab(tabName) {
 }
 
 // 이벤트 리스너 설정
-document.addEventListener('DOMContentLoaded', async () => {
-  // 인증 확인
-  const isAuthenticated = await checkAuthentication();
-  
-  if (!isAuthenticated) {
-    showAuthScreen(true);
-    
-    // 인증 버튼 이벤트
-    const authBtn = document.getElementById('authBtn');
-    const secretKeyInput = document.getElementById('secretKeyInput');
-    
-    const handleAuth = async () => {
-      const secretKey = secretKeyInput.value.trim();
-      
-      if (!secretKey) {
-        showAuthError('시크릿 키를 입력하세요.');
-        return;
-      }
-      
-      const success = await authenticate(secretKey);
-      
-      if (success) {
-        showAuthScreen(false);
-        initializeApp();
-      } else {
-        showAuthError('시크릿 키가 일치하지 않습니다.');
-        secretKeyInput.value = '';
-        secretKeyInput.focus();
-      }
-    };
-    
-    authBtn.addEventListener('click', handleAuth);
-    secretKeyInput.addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') {
-        handleAuth();
-      }
-    });
-    
-    // 포커스
-    secretKeyInput.focus();
-  } else {
-    showAuthScreen(false);
-    initializeApp();
-  }
+document.addEventListener('DOMContentLoaded', () => {
+  initializeApp();
 });
 
 // 앱 초기화

@@ -7,81 +7,66 @@
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <!-- 인증 화면 -->
-  <div class="auth-screen" id="authScreen">
-    <div class="auth-container">
-      <h1>🔐 QuickFile</h1>
-      <p class="auth-message">시크릿 키를 입력하세요</p>
-      <div class="auth-input-group">
-        <input type="password" id="secretKeyInput" placeholder="시크릿 키 입력" autocomplete="off">
-        <button id="authBtn" class="auth-btn">확인</button>
+  <!-- 메인 화면 -->
+  <h1 class="title">QuickFile</h1>
+  
+  <!-- 탭 메뉴 -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="upload">업로드</button>
+    <button class="tab-btn" data-tab="files">파일 목록</button>
+  </div>
+
+  <!-- 업로드 탭 -->
+  <div class="tab-content active" id="upload-tab">
+    <div class="upload-area" id="uploadArea">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="17 8 12 3 7 8"></polyline>
+        <line x1="12" y1="3" x2="12" y2="15"></line>
+      </svg>
+      <p>이미지를 드래그하거나 클릭하세요</p>
+      <input type="file" id="fileInput" accept="image/*" hidden>
+    </div>
+
+    <div id="status" class="status"></div>
+    
+    <div id="result" class="result hidden">
+      <div class="url-display">
+        <input type="text" id="urlInput" readonly>
+        <button id="copyBtn" class="copy-btn">복사</button>
       </div>
-      <div id="authError" class="auth-error hidden"></div>
+      <div class="success-message">✓ URL이 클립보드에 복사되었습니다!</div>
+    </div>
+
+    <div class="loading hidden" id="loading">
+      <div class="spinner"></div>
+      <p>업로드 중...</p>
     </div>
   </div>
 
-  <!-- 메인 화면 -->
-  <div class="container hidden" id="mainContainer">
-    <h1>QuickFile</h1>
-    
-    <!-- 탭 메뉴 -->
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="upload">업로드</button>
-      <button class="tab-btn" data-tab="files">파일 목록</button>
+  <!-- 파일 목록 탭 -->
+  <div class="tab-content" id="files-tab">
+    <div class="files-header">
+      <button id="refreshBtn" class="icon-btn" title="새로고침">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+        </svg>
+      </button>
+      <span id="fileCount" class="file-count">0개 파일</span>
     </div>
 
-    <!-- 업로드 탭 -->
-    <div class="tab-content active" id="upload-tab">
-      <div class="upload-area" id="uploadArea">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-          <polyline points="17 8 12 3 7 8"></polyline>
-          <line x1="12" y1="3" x2="12" y2="15"></line>
-        </svg>
-        <p>이미지를 드래그하거나 클릭하세요</p>
-        <input type="file" id="fileInput" accept="image/*" hidden>
-      </div>
-
-      <div id="status" class="status"></div>
-      
-      <div id="result" class="result hidden">
-        <div class="url-display">
-          <input type="text" id="urlInput" readonly>
-          <button id="copyBtn" class="copy-btn">복사</button>
-        </div>
-        <div class="success-message">✓ URL이 클립보드에 복사되었습니다!</div>
-      </div>
-
-      <div class="loading hidden" id="loading">
-        <div class="spinner"></div>
-        <p>업로드 중...</p>
-      </div>
+    <div class="loading hidden" id="filesLoading">
+      <div class="spinner"></div>
+      <p>불러오는 중...</p>
     </div>
 
-    <!-- 파일 목록 탭 -->
-    <div class="tab-content" id="files-tab">
-      <div class="files-header">
-        <button id="refreshBtn" class="icon-btn" title="새로고침">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
-          </svg>
-        </button>
-        <span id="fileCount" class="file-count">0개 파일</span>
-      </div>
-
-      <div class="loading hidden" id="filesLoading">
-        <div class="spinner"></div>
-        <p>불러오는 중...</p>
-      </div>
-
-      <div id="filesList" class="files-list"></div>
-      <div id="filesEmpty" class="empty-state hidden">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
-          <polyline points="13 2 13 9 20 9"></polyline>
-        </svg>
-        <p>파일이 없습니다</p>
-      </div>
+    <div id="filesList" class="files-list"></div>
+    <div id="filesEmpty" class="empty-state hidden">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+        <polyline points="13 2 13 9 20 9"></polyline>
+      </svg>
+      <p>파일이 없습니다</p>
     </div>
   </div>
   <script src="config.js"></script>
