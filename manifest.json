@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "QuickFile - 이미지 빠른 업로드",
+  "version": "1.0.0",
+  "description": "이미지를 빠르게 업로드하고 공개 URL을 받아오는 확장 프로그램",
+  "permissions": [
+    "activeTab",
+    "clipboardWrite",
+    "sidePanel",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_title": "QuickFile 열기"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,715 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 450px;
+  height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f5f5f5;
+  overflow-y: auto;
+}
+
+/* 인증 화면 */
+.auth-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 20px;
+  background: white;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 350px;
+  text-align: center;
+}
+
+.auth-container h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.auth-message {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.auth-input-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#secretKeyInput {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+#secretKeyInput:focus {
+  outline: none;
+  border-color: #4285f4;
+}
+
+.auth-btn {
+  padding: 12px 24px;
+  background: #4285f4;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.auth-btn:hover {
+  background: #3367d6;
+}
+
+.auth-btn:active {
+  background: #2a56c6;
+}
+
+.auth-error {
+  color: #d93025;
+  font-size: 13px;
+  padding: 8px;
+  background: #fce8e6;
+  border-radius: 4px;
+}
+
+.auth-error.hidden {
+  display: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.container {
+  padding: 20px;
+  background: white;
+  min-height: 100%;
+}
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #333;
+  text-align: center;
+}
+
+/* 탭 메뉴 */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #666;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: -2px;
+}
+
+.tab-btn:hover {
+  color: #4285f4;
+  background: #f8f9fa;
+}
+
+.tab-btn.active {
+  color: #4285f4;
+  border-bottom-color: #4285f4;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* 업로드 영역 */
+.upload-area {
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  padding: 40px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.upload-area:hover {
+  border-color: #4285f4;
+  background: #f8f9fa;
+}
+
+.upload-area.dragover {
+  border-color: #4285f4;
+  background: #e8f0fe;
+}
+
+.upload-area svg {
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.upload-area p {
+  color: #666;
+  font-size: 14px;
+}
+
+.config-section {
+  margin-bottom: 20px;
+}
+
+.config-section label {
+  display: block;
+  margin-bottom: 8px;
+  color: #555;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.config-section input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.config-section input:focus {
+  outline: none;
+  border-color: #4285f4;
+}
+
+.status {
+  min-height: 20px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.status.error {
+  color: #d93025;
+}
+
+.status.success {
+  color: #1e8e3e;
+}
+
+.result {
+  margin-top: 20px;
+}
+
+.result.hidden {
+  display: none;
+}
+
+.url-display {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+#urlInput {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 13px;
+  background: #f8f9fa;
+}
+
+.copy-btn {
+  padding: 10px 20px;
+  background: #4285f4;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.copy-btn:hover {
+  background: #3367d6;
+}
+
+.copy-btn:active {
+  background: #2a56c6;
+}
+
+.success-message {
+  color: #1e8e3e;
+  font-size: 12px;
+  text-align: center;
+}
+
+.loading {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.loading.hidden {
+  display: none;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 10px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #4285f4;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading p {
+  color: #666;
+  font-size: 14px;
+}
+
+/* 파일 목록 */
+.files-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.file-count {
+  font-size: 13px;
+  color: #666;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  background: #f8f9fa;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.icon-btn:hover {
+  background: #e8f0fe;
+  border-color: #4285f4;
+}
+
+.icon-btn svg {
+  color: #666;
+}
+
+.icon-btn:hover svg {
+  color: #4285f4;
+}
+
+.files-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+  transition: all 0.2s;
+}
+
+.file-item:hover {
+  background: #fff;
+  border-color: #4285f4;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.file-preview {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  object-fit: cover;
+  background: #fff;
+  border: 1px solid #ddd;
+}
+
+.file-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.file-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
+
+.file-meta {
+  font-size: 11px;
+  color: #888;
+}
+
+.file-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.file-action-btn {
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.file-action-btn:hover {
+  background: #4285f4;
+  border-color: #4285f4;
+}
+
+.file-action-btn:hover svg {
+  color: white;
+}
+
+.file-action-btn.delete:hover {
+  background: #d93025;
+  border-color: #d93025;
+}
+
+.file-action-btn svg {
+  width: 16px;
+  height: 16px;
+  color: #666;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+}
+
+.empty-state.hidden {
+  display: none;
+}
+
+.empty-state svg {
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.empty-state p {
+  font-size: 14px;
+}
+
+/* 스크롤바 스타일 */
+.files-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.files-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.files-list::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.files-list::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+/* 다크모드 지원 */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #1e1e1e;
+  }
+
+  /* 인증 화면 다크모드 */
+  .auth-screen {
+    background: #2d2d2d;
+  }
+
+  .auth-container h1 {
+    color: #e0e0e0;
+  }
+
+  .auth-message {
+    color: #b0b0b0;
+  }
+
+  #secretKeyInput {
+    background: #383838;
+    border-color: #505050;
+    color: #e0e0e0;
+  }
+
+  #secretKeyInput:focus {
+    border-color: #64b5f6;
+  }
+
+  .auth-btn {
+    background: #1976d2;
+  }
+
+  .auth-btn:hover {
+    background: #1565c0;
+  }
+
+  .auth-btn:active {
+    background: #0d47a1;
+  }
+
+  .auth-error {
+    color: #f28b82;
+    background: #3d2020;
+  }
+
+  .container {
+    background: #2d2d2d;
+  }
+
+  h1 {
+    color: #e0e0e0;
+  }
+
+  /* 탭 */
+  .tabs {
+    border-bottom-color: #404040;
+  }
+
+  .tab-btn {
+    color: #b0b0b0;
+  }
+
+  .tab-btn:hover {
+    color: #64b5f6;
+    background: #383838;
+  }
+
+  .tab-btn.active {
+    color: #64b5f6;
+    border-bottom-color: #64b5f6;
+  }
+
+  /* 업로드 영역 */
+  .upload-area {
+    border-color: #505050;
+    background: #383838;
+  }
+
+  .upload-area:hover {
+    border-color: #64b5f6;
+    background: #404040;
+  }
+
+  .upload-area.dragover {
+    border-color: #64b5f6;
+    background: #3a4d5f;
+  }
+
+  .upload-area svg {
+    color: #b0b0b0;
+  }
+
+  .upload-area p {
+    color: #b0b0b0;
+  }
+
+  /* 입력 필드 */
+  .config-section label {
+    color: #b0b0b0;
+  }
+
+  .config-section input,
+  #urlInput {
+    background: #383838;
+    border-color: #505050;
+    color: #e0e0e0;
+  }
+
+  .config-section input:focus {
+    border-color: #64b5f6;
+  }
+
+  /* 상태 메시지 */
+  .status.error {
+    color: #f28b82;
+  }
+
+  .status.success {
+    color: #81c995;
+  }
+
+  /* 버튼 */
+  .copy-btn {
+    background: #1976d2;
+  }
+
+  .copy-btn:hover {
+    background: #1565c0;
+  }
+
+  .copy-btn:active {
+    background: #0d47a1;
+  }
+
+  .success-message {
+    color: #81c995;
+  }
+
+  /* 로딩 스피너 */
+  .spinner {
+    border-color: #404040;
+    border-top-color: #64b5f6;
+  }
+
+  .loading p {
+    color: #b0b0b0;
+  }
+
+  /* 파일 목록 */
+  .files-header {
+    border-bottom-color: #404040;
+  }
+
+  .file-count {
+    color: #b0b0b0;
+  }
+
+  .icon-btn {
+    background: #383838;
+    border-color: #505050;
+  }
+
+  .icon-btn:hover {
+    background: #3a4d5f;
+    border-color: #64b5f6;
+  }
+
+  .icon-btn svg {
+    color: #b0b0b0;
+  }
+
+  .icon-btn:hover svg {
+    color: #64b5f6;
+  }
+
+  /* 파일 아이템 */
+  .file-item {
+    background: #383838;
+    border-color: #505050;
+  }
+
+  .file-item:hover {
+    background: #404040;
+    border-color: #64b5f6;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  .file-preview {
+    background: #2d2d2d;
+    border-color: #505050;
+  }
+
+  .file-name {
+    color: #e0e0e0;
+  }
+
+  .file-meta {
+    color: #888;
+  }
+
+  .file-action-btn {
+    background: #2d2d2d;
+    border-color: #505050;
+  }
+
+  .file-action-btn:hover {
+    background: #1976d2;
+    border-color: #1976d2;
+  }
+
+  .file-action-btn.delete:hover {
+    background: #d32f2f;
+    border-color: #d32f2f;
+  }
+
+  .file-action-btn svg {
+    color: #b0b0b0;
+  }
+
+  /* 빈 상태 */
+  .empty-state {
+    color: #808080;
+  }
+
+  .empty-state svg {
+    opacity: 0.3;
+  }
+
+  /* 스크롤바 */
+  .files-list::-webkit-scrollbar-track {
+    background: #2d2d2d;
+  }
+
+  .files-list::-webkit-scrollbar-thumb {
+    background: #505050;
+  }
+
+  .files-list::-webkit-scrollbar-thumb:hover {
+    background: #606060;
+  }
+}
